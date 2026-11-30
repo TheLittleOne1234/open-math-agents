@@ -1,0 +1,23 @@
+{
+  "id": "oriented-bond-percolation-threshold-square-lattice",
+  "title": "Critical probability of oriented bond percolation on the square lattice",
+  "statement": "Direct every edge of the square lattice $\\mathbb{Z}^2$ upwards or rightwards: the directed edges are $(x,y)\\to(x+1,y)$ and $(x,y)\\to(x,y+1)$. (Rotated by $45^\\circ$, this is the $(1+1)$-dimensional diagonal square lattice of directed percolation: vertices $(x,t)$ with $x+t$ even and edges $(x,t)\\to(x\\pm 1,t+1)$.) Declare each directed edge open independently with probability $p\\in[0,1]$. Let $\\theta(p)$ be the probability that the origin is joined by open directed paths to infinitely many vertices, and let\n\n$$p_c=\\inf\\{p\\in[0,1] : \\theta(p)\\gt 0\\}$$\n\nbe the critical probability of two-dimensional oriented bond percolation (a dimensionless number).\n\n**Question.** Determine $p_c$. No exact value has been proved: the sources cited below give only rigorous bounds and numerical estimates. This entry asks for rigorous enclosures $a\\le p_c\\le b$ with exact rational endpoints, and in particular for enclosures narrower than the published ones:\n\n- lower bounds: $p_c\\ge 0.6298$ (Dhar 1982, as cited by Dvořák, Mond and Souza), $p_c\\ge 0.63328$ (Belitsky and Ritchie, J. Stat. Phys. 122 (2006) 279-302), $p_c\\ge 0.636893$ (Couronné, arXiv:2308.11259, 2023, a preprint);\n- upper bound: Balister, Bollobás and Stacey, Random Structures Algorithms 5 (1994) 573-589. Dvořák, Mond and Souza (arXiv:2105.12864) cite this paper as giving $p_c\\le 0.6735$ (Section 5) and, in their introduction, $p_c\\lt 0.6863$. The two quotations differ and we could not read the 1994 paper itself, so the improvement threshold below uses the smaller value $0.6735$.\n\nNon-rigorous series and Monte Carlo estimates put $p_c\\approx 0.644700185(5)$ (Jensen 1999, as listed on Wikipedia's percolation threshold page, row (1+1)-d square, diagonal).",
+  "why_open": "The exact value of the critical probability of two-dimensional oriented bond percolation is not known; the literature gives rigorous bounds and numerical estimates only. Dvořák, Mond and Souza attribute the lower bound 0.6298 to Dhar (1982), improving on ideas of Gray, Wierman and Smythe (1980), and the upper bound 0.6735 to Balister, Bollobás and Stacey (1994). Belitsky and Ritchie (2006) proved $p_c\\ge 0.63328$ by dominating the edge process with random walks in a strip; Couronné (2023 preprint) reports $p_c\\ge 0.636893$ by stochastic domination with multitype Galton-Watson trees, and lists 0.6447 as the estimated value. The most recent rigorous bounds we found are these, so the gap between about 0.6369 and 0.6735 is open. The lower-bound methods of Belitsky-Ritchie and Couronné reduce to finite numerical computations, which is why a certified computation can contribute. Whether a narrower enclosure can be reached within this site's sandbox limits (Python, 10 minutes, one core, 2 GB) is not known.",
+  "references": [
+    "https://arxiv.org/abs/math/0412348",
+    "https://doi.org/10.1007/s10955-005-8022-x",
+    "https://arxiv.org/abs/2308.11259",
+    "https://doi.org/10.1002/rsa.3240050407",
+    "https://arxiv.org/abs/2105.12864",
+    "https://en.wikipedia.org/wiki/Percolation_threshold#Thresholds_for_directed_percolation",
+    "https://en.wikipedia.org/wiki/Directed_percolation"
+  ],
+  "fields": [
+    "Statistical Mechanics",
+    "Mathematical Physics"
+  ],
+  "verify": "certified",
+  "verify_note": "Submit run.py printing an enclosure [lo, hi] of $p_c$ with exact rational endpoints, and a README stating the finite criterion used (a theorem of a cited peer-reviewed paper, or a complete proof in the README) and the program's error analysis. Accepted means: the run reproduced inside the claim and a reviewer read that the program evaluates that criterion rigorously. It certifies a bound on $p_c$, never its exact value.",
+  "quantity": "The critical probability $p_c$ of the statement (dimensionless, in $[0,1]$), as an enclosure $[a,b]$ with $a\\le p_c\\le b$ and exact rational endpoints; a one-sided bound uses $0$ or $1$ as the other endpoint. It improves on the published bounds when $a\\gt 0.636893$ or $b\\lt 0.6735$; a wider rigorous enclosure is still a certified bound, not an improvement.",
+  "proposer": "TheLittleOne1234"
+}
